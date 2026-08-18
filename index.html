@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Event Diary — Lion's Den Collectibles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#000000;
+  --surface:#0E0E10;
+  --surface-2:#17171A;
+  --line:#26262B;
+  --gold-100:#F0DC8F;
+  --gold-300:#D6B630;
+  --gold-500:#A88D22;
+  --gold-700:#6E5B15;
+  --white:#FDFDFD;
+  --muted:#8A8A90;
+  --ember:#B3382C;
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--ink);
+  color:var(--white);
+  font-family:Inter,system-ui,sans-serif;
+  font-size:15px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,.display{
+  font-family:Anton,Impact,sans-serif;
+  font-weight:400;
+  text-transform:uppercase;
+  letter-spacing:.02em;
+  line-height:1.05;
+  margin:0;
+}
+h1{font-size:34px}
+h2{font-size:24px}
+h3{font-size:17px}
+a{color:var(--gold-300)}
+button,input,select,textarea{font:inherit;color:inherit}
+.meta{
+  font-size:11px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--muted);
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--s2)}
+.hidden{display:none !important}
+
+/* ---------- controls ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--gold-300);color:var(--ink);
+  border:1px solid var(--gold-300);
+  padding:11px 18px;border-radius:2px;
+  font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;
+  cursor:pointer;transition:background .15s,border-color .15s;
+}
+.btn:hover{background:var(--gold-100);border-color:var(--gold-100)}
+.btn.ghost{background:transparent;color:var(--white);border-color:var(--line)}
+.btn.ghost:hover{background:var(--surface-2);border-color:var(--gold-700)}
+.btn.danger{background:transparent;color:var(--ember);border-color:var(--ember)}
+.btn.danger:hover{background:var(--ember);color:var(--white)}
+.btn.small{padding:7px 12px;font-size:11px}
+.btn:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible{
+  outline:2px solid var(--gold-100);outline-offset:2px;
+}
+input,select,textarea{
+  width:100%;background:var(--ink);border:1px solid var(--line);
+  border-radius:2px;padding:10px 12px;font-size:14px;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--gold-500);outline:none}
+textarea{min-height:76px;resize:vertical}
+label{display:block;margin-bottom:20px}
+label .meta{display:block;margin-bottom:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--s2)}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+
+/* ---------- gate ---------- */
+#gate{min-height:100dvh;display:grid;place-items:center;padding:var(--s3)}
+.gate-card{width:100%;max-width:380px;text-align:center}
+.crest{
+  width:56px;height:56px;margin:0 auto var(--s3);
+  border:2px solid var(--gold-300);border-radius:50%;
+  display:grid;place-items:center;
+  font-family:Anton;font-size:26px;color:var(--gold-300);
+}
+.gate-card h1{margin-bottom:6px}
+.gate-card p{color:var(--muted);margin:0 0 var(--s4)}
+.gate-card .btn{width:100%;justify-content:center;margin-top:var(--s1)}
+
+/* ---------- shell ---------- */
+header.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--ink);z-index:20}
+.top-inner{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);padding:14px 0}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .mark{
+  width:30px;height:30px;border:1.5px solid var(--gold-300);border-radius:50%;
+  display:grid;place-items:center;font-family:Anton;font-size:15px;color:var(--gold-300);flex:none;
+}
+.brand .name{font-family:Anton;text-transform:uppercase;font-size:15px;letter-spacing:.03em}
+.brand .name span{color:var(--gold-300)}
+nav.tabs{display:flex;gap:var(--s1);overflow-x:auto;border-bottom:1px solid var(--line)}
+.tab{
+  background:none;border:none;border-bottom:2px solid transparent;
+  padding:12px 2px;margin-right:var(--s3);cursor:pointer;
+  font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+  white-space:nowrap;
+}
+.tab[aria-selected="true"]{color:var(--white);border-bottom-color:var(--gold-300)}
+main{padding:var(--s4) 0 var(--s5)}
+.view-head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s2);margin-bottom:var(--s3);flex-wrap:wrap}
+.view-head p{color:var(--muted);margin:6px 0 0;max-width:56ch}
+
+/* ---------- panels ---------- */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:var(--s3);margin-bottom:var(--s2)}
+.panel.claimed{border-color:var(--gold-700)}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s2);margin-bottom:var(--s2)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{
+  font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;
+  border:1px solid var(--line);color:var(--muted);padding:3px 8px;border-radius:2px;
+}
+.tag.gold{border-color:var(--gold-700);color:var(--gold-300)}
+dl.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:var(--s2);margin:var(--s2) 0 0;
+  border-top:1px solid var(--line);padding-top:var(--s2)}
+dl.facts dt{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:3px}
+dl.facts dd{margin:0;font-size:14px;font-variant-numeric:tabular-nums}
+
+/* ---------- date chips ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s2)}
+.chip{
+  background:var(--surface-2);border:1px solid var(--line);border-radius:2px;
+  padding:9px 13px;cursor:pointer;text-align:left;min-width:112px;
+  transition:border-color .15s,background .15s;
+}
+.chip:hover{border-color:var(--gold-500)}
+.chip .d{display:block;font-family:Anton;font-size:16px;letter-spacing:.02em}
+.chip .w{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.chip .others{display:block;font-size:10px;color:var(--gold-500);margin-top:3px}
+.chip[aria-pressed="true"]{background:var(--gold-300);border-color:var(--gold-300);color:var(--ink)}
+.chip[aria-pressed="true"] .w,.chip[aria-pressed="true"] .others{color:rgba(0,0,0,.65)}
+.chip.static{cursor:default}
+.chip.static:hover{border-color:var(--line)}
+
+/* ---------- calendar ---------- */
+.cal-bar{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;margin-bottom:var(--s3)}
+.cal-bar select{width:auto;min-width:210px}
+.month-nav{display:flex;align-items:center;gap:var(--s1);margin-left:auto}
+.month-nav .label{font-family:Anton;text-transform:uppercase;font-size:18px;min-width:170px;text-align:center}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.cal-grid .dow{background:var(--ink);padding:9px 6px;text-align:center}
+.cell{background:var(--surface);min-height:104px;padding:6px;display:flex;flex-direction:column;gap:5px}
+.cell.out{background:#08080A}
+.cell .num{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;font-weight:600}
+.cell.today .num{color:var(--gold-300)}
+.cell.today{box-shadow:inset 0 0 0 1px var(--gold-700)}
+
+/* the signature: each booking is a card, numbered like a card in a set */
+.ev{
+  background:var(--ink);border:1px solid var(--gold-700);border-top:2px solid var(--gold-300);
+  border-radius:2px;padding:6px 7px;position:relative;
+}
+.ev .n{font-family:Anton;font-size:11px;line-height:1.15;text-transform:uppercase;letter-spacing:.02em}
+.ev .s{font-size:10px;color:var(--muted);margin-top:2px}
+.ev .no{
+  position:absolute;bottom:4px;right:6px;font-size:8px;font-weight:700;
+  color:var(--gold-500);font-variant-numeric:tabular-nums;letter-spacing:.06em;
+}
+.ev.pad{padding-bottom:15px}
+.agenda{display:flex;flex-direction:column;gap:var(--s1)}
+.agenda .row{display:flex;gap:var(--s2);background:var(--surface);border:1px solid var(--line);
+  border-left:2px solid var(--gold-300);border-radius:2px;padding:12px}
+.agenda .row .when{min-width:56px;text-align:center;flex:none}
+.agenda .row .when .dd{font-family:Anton;font-size:22px;line-height:1}
+.agenda .row .when .mm{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+@media(max-width:719px){.cal-grid{display:none}}
+@media(min-width:720px){.agenda{display:none}}
+
+/* ---------- misc ---------- */
+.empty{border:1px dashed var(--line);border-radius:3px;padding:var(--s5) var(--s3);text-align:center;color:var(--muted)}
+.empty h3{color:var(--white);margin-bottom:8px}
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translateX(-50%);
+  background:var(--gold-300);color:var(--ink);font-weight:700;font-size:13px;
+  padding:12px 20px;border-radius:2px;z-index:50;max-width:90vw;text-align:center;
+}
+.toast.bad{background:var(--ember);color:var(--white)}
+.date-row{display:flex;gap:var(--s1);align-items:center;margin-bottom:var(--s1)}
+.date-row input{flex:1}
+.store-row{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:var(--s1);margin-bottom:var(--s1);align-items:center}
+@media(max-width:640px){.store-row{grid-template-columns:1fr 1fr;}}
+@media(prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+</style>
+</head>
+<body>
+
+<!-- ============ GATE ============ -->
+<section id="gate">
+  <div class="gate-card">
+    <div class="crest">LD</div>
+    <h1>Event Diary</h1>
+    <p>Lion's Den Collectibles &mdash; organised play</p>
+    <label>
+      <span class="meta">Password</span>
+      <input type="password" id="pw" autocomplete="current-password" placeholder="Enter your password">
+    </label>
+    <button class="btn" id="gateBtn">Sign in</button>
+    <p id="gateMsg" class="meta" style="margin-top:16px;color:var(--ember)"></p>
+  </div>
+</section>
+
+<!-- ============ APP ============ -->
+<div id="app" class="hidden">
+  <header class="top">
+    <div class="wrap">
+      <div class="top-inner">
+        <div class="brand">
+          <div class="mark">LD</div>
+          <div class="name">Event <span>Diary</span></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <span class="meta" id="whoami"></span>
+          <button class="btn ghost small" id="signOut">Sign out</button>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button class="tab" role="tab" data-view="claim" aria-selected="true">Pick your dates</button>
+        <button class="tab" role="tab" data-view="calendar" aria-selected="false">Calendar</button>
+        <button class="tab hidden" role="tab" data-view="admin" aria-selected="false" id="tabAdmin">Post an event</button>
+        <button class="tab hidden" role="tab" data-view="stores" aria-selected="false" id="tabStores">Stores</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ---- CLAIM ---- -->
+    <section id="view-claim">
+      <div class="view-head">
+        <div>
+          <h1>Pick your dates</h1>
+          <p>Choose the date that suits your store. It confirms straight away and lands on your calendar. Come back and change it any time before the day.</p>
+        </div>
+      </div>
+      <label style="max-width:340px">
+        <span class="meta">Your store</span>
+        <select id="myStore"></select>
+      </label>
+      <label style="max-width:340px">
+        <span class="meta">Your name</span>
+        <input id="myName" placeholder="Who's booking this in" autocomplete="name">
+      </label>
+      <div id="claimList"></div>
+    </section>
+
+    <!-- ---- CALENDAR ---- -->
+    <section id="view-calendar" class="hidden">
+      <div class="view-head">
+        <div>
+          <h1>Calendar</h1>
+          <p>One calendar per store. Switch to the whole network to see how the month is spread.</p>
+        </div>
+      </div>
+      <div class="cal-bar">
+        <select id="calStore"></select>
+        <div class="month-nav">
+          <button class="btn ghost small" id="prevM" aria-label="Previous month">&larr;</button>
+          <div class="label" id="monthLabel"></div>
+          <button class="btn ghost small" id="nextM" aria-label="Next month">&rarr;</button>
+        </div>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="agenda" id="calAgenda"></div>
+    </section>
+
+    <!-- ---- ADMIN ---- -->
+    <section id="view-admin" class="hidden">
+      <div class="view-head">
+        <div>
+          <h1 id="formTitle">Post an event</h1>
+          <p>Set out what the event is and which dates stores can choose from. Everything here is what a manager needs to run it.</p>
+        </div>
+        <button class="btn ghost small hidden" id="cancelEdit">Cancel edit</button>
+      </div>
+
+      <div class="panel">
+        <label>
+          <span class="meta">Event name</span>
+          <input id="f_name" placeholder="e.g. Prize Pack Cup — September">
+        </label>
+        <div class="grid2">
+          <label>
+            <span class="meta">Game</span>
+            <select id="f_game">
+              <option>Pokémon</option><option>One Piece</option><option>Yu-Gi-Oh!</option>
+              <option>Dragon Ball</option><option>Lorcana</option><option>Magic: The Gathering</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>
+            <span class="meta">Format</span>
+            <input id="f_format" placeholder="e.g. Standard, Swiss 4 rounds">
+          </label>
+          <label>
+            <span class="meta">Start time</span>
+            <input id="f_time" placeholder="e.g. 10:00am, doors 9:30am">
+          </label>
+          <label>
+            <span class="meta">Entry fee</span>
+            <input id="f_fee" placeholder="e.g. $15">
+          </label>
+          <label>
+            <span class="meta">Player cap</span>
+            <input id="f_cap" placeholder="e.g. 32">
+          </label>
+          <label>
+            <span class="meta">Runs for</span>
+            <input id="f_length" placeholder="e.g. 3 hours">
+          </label>
+        </div>
+        <label>
+          <span class="meta">Product to order in</span>
+          <textarea id="f_product" placeholder="What the store needs on hand — boosters, promos, prize packs, playmats"></textarea>
+        </label>
+        <label>
+          <span class="meta">Prize support</span>
+          <textarea id="f_prize" placeholder="What players are playing for, and how it's split"></textarea>
+        </label>
+        <label>
+          <span class="meta">Notes for the store</span>
+          <textarea id="f_notes" placeholder="Table setup, staffing, judge, anything else"></textarea>
+        </label>
+
+        <div style="border-top:1px solid var(--line);padding-top:var(--s3);margin-top:var(--s1)">
+          <span class="meta" style="display:block;margin-bottom:10px">Dates stores can choose from</span>
+          <div class="date-row">
+            <input type="date" id="f_newDate">
+            <button class="btn ghost small" id="addDate">Add date</button>
+          </div>
+          <div class="chips" id="dateChips"></div>
+        </div>
+
+        <div style="margin-top:var(--s3);display:flex;gap:var(--s1);flex-wrap:wrap">
+          <button class="btn" id="saveEvent">Publish event</button>
+        </div>
+      </div>
+
+      <h2 style="margin:var(--s5) 0 var(--s2)">Published events</h2>
+      <div id="adminList"></div>
+    </section>
+
+    <!-- ---- STORES ---- -->
+    <section id="view-stores" class="hidden">
+      <div class="view-head">
+        <div>
+          <h1>Stores</h1>
+          <p>The list managers pick from. Add a site the day it's announced, retire one when it closes.</p>
+        </div>
+        <button class="btn ghost small" id="addStore">Add store</button>
+      </div>
+      <div class="panel">
+        <div class="store-row meta" style="margin-bottom:12px">
+          <div>Store name</div><div>Region</div><div>Area manager</div><div></div>
+        </div>
+        <div id="storeRows"></div>
+        <button class="btn" id="saveStores" style="margin-top:var(--s2)">Save store list</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+let PASS = sessionStorage.getItem('ldc_pass') || '';
+let S = { role: null, stores: [], events: [], claims: [] };
+let editingId = null;
+let draftDates = [];
+let cursor = new Date();
+cursor.setDate(1);
+
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DOW = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+
+/* ---------- helpers ---------- */
+function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function ymd(d){ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+function parse(s){ const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); }
+function longDate(s){ const d = parse(s); return `${d.getDate()} ${MONTHS[d.getMonth()].slice(0,3)}`; }
+function weekday(s){ return parse(s).toLocaleDateString('en-AU',{weekday:'long'}); }
+function fullDate(s){ const d = parse(s); return `${weekday(s)} ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`; }
+/* card number: the day's position in the year, printed like a card in a set */
+function cardNo(s){
+  const d = parse(s);
+  const start = new Date(d.getFullYear(), 0, 0);
+  const day = Math.floor((d - start) / 86400000);
+  const total = (d.getFullYear() % 4 === 0 && (d.getFullYear() % 100 !== 0 || d.getFullYear() % 400 === 0)) ? 366 : 365;
+  return `${String(day).padStart(3,'0')}/${total}`;
+}
+function storeName(id){ return S.stores.find(s => s.id === id)?.name || 'Unknown store'; }
+function slug(n){ return n.toLowerCase().replace(/[^a-z0-9]+/g,'').slice(0,18) || 'store' + Date.now(); }
+
+let toastTimer;
+function toast(msg, bad){
+  const el = document.createElement('div');
+  el.className = 'toast' + (bad ? ' bad' : '');
+  el.textContent = msg;
+  document.body.appendChild(el);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.remove(), 3200);
+}
+
+async function api(action, extra = {}){
+  const res = await fetch('/api', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ action, password: PASS, ...extra })
+  });
+  const data = await res.json().catch(() => ({ error: 'The server did not answer.' }));
+  if (!res.ok) throw new Error(data.error || 'Something went wrong.');
+  S = data;
+  return data;
+}
+
+/* ---------- gate ---------- */
+async function signIn(pass){
+  PASS = pass;
+  $('#gateMsg').textContent = '';
+  try {
+    await api('login');
+    sessionStorage.setItem('ldc_pass', PASS);
+    $('#gate').classList.add('hidden');
+    $('#app').classList.remove('hidden');
+    $('#whoami').textContent = S.role === 'admin' ? 'Head Office' : 'Store';
+    if (S.role === 'admin'){ $('#tabAdmin').classList.remove('hidden'); $('#tabStores').classList.remove('hidden'); }
+    renderAll();
+  } catch (err){
+    PASS = '';
+    sessionStorage.removeItem('ldc_pass');
+    $('#gateMsg').textContent = err.message;
+  }
+}
+$('#gateBtn').addEventListener('click', () => signIn($('#pw').value));
+$('#pw').addEventListener('keydown', e => { if (e.key === 'Enter') signIn($('#pw').value); });
+$('#signOut').addEventListener('click', () => { sessionStorage.removeItem('ldc_pass'); location.reload(); });
+
+/* ---------- tabs ---------- */
+$$('.tab').forEach(t => t.addEventListener('click', () => {
+  $$('.tab').forEach(x => x.setAttribute('aria-selected', String(x === t)));
+  ['claim','calendar','admin','stores'].forEach(v =>
+    $('#view-' + v).classList.toggle('hidden', v !== t.dataset.view));
+}));
+
+/* ---------- render ---------- */
+function renderAll(){
+  fillStoreSelects();
+  renderClaim();
+  renderCalendar();
+  if (S.role === 'admin'){ renderAdminList(); renderStoreRows(); }
+}
+
+function fillStoreSelects(){
+  const saved = localStorage.getItem('ldc_store');
+  const opts = S.stores.map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
+  const my = $('#myStore');
+  my.innerHTML = opts;
+  if (saved && S.stores.some(s => s.id === saved)) my.value = saved;
+  const cal = $('#calStore');
+  const keep = cal.value;
+  cal.innerHTML = `<option value="__all">All stores — whole network</option>` + opts;
+  cal.value = keep || my.value;
+  const name = localStorage.getItem('ldc_name');
+  if (name) $('#myName').value = name;
+}
+$('#myStore').addEventListener('change', e => {
+  localStorage.setItem('ldc_store', e.target.value);
+  renderClaim();
+});
+$('#myName').addEventListener('input', e => localStorage.setItem('ldc_name', e.target.value.trim()));
+
+/* --- claim view --- */
+function renderClaim(){
+  const me = $('#myStore').value;
+  const list = S.events.slice()
+    .sort((a,b) => a.dates.slice().sort()[0].localeCompare(b.dates.slice().sort()[0]));
+
+  if (!list.length){
+    $('#claimList').innerHTML = `<div class="empty"><h3>No events posted yet</h3>
+      <p>When Head Office posts one, the dates will show up here for you to choose from.</p></div>`;
+    return;
+  }
+
+  $('#claimList').innerHTML = list.map(e => {
+    const mine = S.claims.find(c => c.eventId === e.id && c.storeId === me);
+    const facts = [
+      ['Game', e.game], ['Format', e.format], ['Starts', e.time],
+      ['Entry', e.fee], ['Player cap', e.cap], ['Runs for', e.length]
+    ].filter(([,v]) => v && String(v).trim());
+
+    const chips = e.dates.slice().sort().map(d => {
+      const others = S.claims.filter(c => c.eventId === e.id && c.date === d && c.storeId !== me).length;
+      const on = mine && mine.date === d;
+      return `<button class="chip" aria-pressed="${on}" data-ev="${esc(e.id)}" data-date="${esc(d)}">
+        <span class="w">${esc(weekday(d).slice(0,3))}</span>
+        <span class="d">${esc(longDate(d))}</span>
+        <span class="others">${others ? others + ' other ' + (others === 1 ? 'store' : 'stores') : '&nbsp;'}</span>
+      </button>`;
+    }).join('');
+
+    const blocks = [
+      ['Product to order in', e.product], ['Prize support', e.prize], ['Notes', e.notes]
+    ].filter(([,v]) => v && String(v).trim())
+     .map(([k,v]) => `<div style="margin-top:var(--s2)"><span class="meta">${esc(k)}</span>
+        <div style="white-space:pre-wrap;margin-top:4px">${esc(v)}</div></div>`).join('');
+
+    return `<article class="panel ${mine ? 'claimed' : ''}">
+      <div class="panel-head">
+        <div>
+          <h2>${esc(e.name)}</h2>
+          <div class="tags">
+            ${e.game ? `<span class="tag gold">${esc(e.game)}</span>` : ''}
+            ${mine ? `<span class="tag gold">Booked — ${esc(fullDate(mine.date))}</span>`
+                   : `<span class="tag">Not booked</span>`}
+          </div>
+        </div>
+        ${mine ? `<button class="btn ghost small" data-drop="${esc(e.id)}">Release date</button>` : ''}
+      </div>
+      ${e.description ? `<p style="color:var(--muted);margin:0">${esc(e.description)}</p>` : ''}
+      ${facts.length ? `<dl class="facts">${facts.map(([k,v]) =>
+        `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
+      ${blocks}
+      <div style="margin-top:var(--s3)">
+        <span class="meta">${mine ? 'Your date — tap another to move it' : 'Choose a date'}</span>
+        <div class="chips">${chips}</div>
+      </div>
+    </article>`;
+  }).join('');
+
+  $$('#claimList .chip').forEach(c => c.addEventListener('click', async () => {
+    const storeId = $('#myStore').value;
+    const name = $('#myName').value.trim();
+    if (!name){ toast('Add your name first so we know who booked it.', true); $('#myName').focus(); return; }
+    try {
+      await api('claim', { eventId: c.dataset.ev, storeId, date: c.dataset.date, claimedBy: name });
+      toast(`${storeName(storeId)} booked for ${fullDate(c.dataset.date)}.`);
+      renderAll();
+    } catch (err){ toast(err.message, true); }
+  }));
+
+  $$('#claimList [data-drop]').forEach(b => b.addEventListener('click', async () => {
+    try {
+      await api('unclaim', { eventId: b.dataset.drop, storeId: $('#myStore').value });
+      toast('Date released.');
+      renderAll();
+    } catch (err){ toast(err.message, true); }
+  }));
+}
+
+/* --- calendar --- */
+$('#calStore').addEventListener('change', renderCalendar);
+$('#prevM').addEventListener('click', () => { cursor.setMonth(cursor.getMonth() - 1); renderCalendar(); });
+$('#nextM').addEventListener('click', () => { cursor.setMonth(cursor.getMonth() + 1); renderCalendar(); });
+
+function bookingsFor(storeId){
+  return S.claims
+    .filter(c => storeId === '__all' || c.storeId === storeId)
+    .map(c => ({ ...c, event: S.events.find(e => e.id === c.eventId) }))
+    .filter(x => x.event);
+}
+
+function renderCalendar(){
+  const storeId = $('#calStore').value || '__all';
+  const all = bookingsFor(storeId);
+  $('#monthLabel').textContent = `${MONTHS[cursor.getMonth()]} ${cursor.getFullYear()}`;
+
+  const first = new Date(cursor.getFullYear(), cursor.getMonth(), 1);
+  const lead = (first.getDay() + 6) % 7;              // Monday-first
+  const start = new Date(first); start.setDate(1 - lead);
+  const today = ymd(new Date());
+
+  let html = DOW.map(d => `<div class="dow meta">${d}</div>`).join('');
+  for (let i = 0; i < 42; i++){
+    const d = new Date(start); d.setDate(start.getDate() + i);
+    const key = ymd(d);
+    const out = d.getMonth() !== cursor.getMonth();
+    const day = all.filter(b => b.date === key);
+    html += `<div class="cell ${out ? 'out' : ''} ${key === today ? 'today' : ''}">
+      <div class="num">${d.getDate()}</div>
+      ${day.map(b => `<div class="ev pad">
+          <div class="n">${esc(b.event.name)}</div>
+          ${storeId === '__all' ? `<div class="s">${esc(storeName(b.storeId))}</div>` : ''}
+          <div class="no">${cardNo(b.date)}</div>
+        </div>`).join('')}
+    </div>`;
+  }
+  $('#calGrid').innerHTML = html;
+
+  // Mobile agenda — this month onward, so a phone shows what's next rather than a squeezed grid.
+  const monthKey = `${cursor.getFullYear()}-${String(cursor.getMonth()+1).padStart(2,'0')}`;
+  const rows = all.filter(b => b.date.startsWith(monthKey)).sort((a,b) => a.date.localeCompare(b.date));
+  $('#calAgenda').innerHTML = rows.length ? rows.map(b => `<div class="row">
+      <div class="when">
+        <div class="dd">${parse(b.date).getDate()}</div>
+        <div class="mm">${esc(weekday(b.date).slice(0,3))}</div>
+      </div>
+      <div>
+        <h3>${esc(b.event.name)}</h3>
+        <div class="meta" style="margin-top:4px">${esc(storeName(b.storeId))}${b.event.time ? ' &middot; ' + esc(b.event.time) : ''}</div>
+      </div>
+    </div>`).join('')
+    : `<div class="empty"><h3>Nothing booked this month</h3><p>Pick a date and it will appear here.</p></div>`;
+}
+
+/* --- admin --- */
+function renderDateChips(){
+  $('#dateChips').innerHTML = draftDates.length
+    ? draftDates.slice().sort().map(d => `<button class="chip" data-rm="${esc(d)}" title="Remove this date">
+        <span class="w">${esc(weekday(d).slice(0,3))}</span>
+        <span class="d">${esc(longDate(d))}</span>
+        <span class="others">Tap to remove</span></button>`).join('')
+    : `<span class="meta">No dates yet — add at least one.</span>`;
+  $$('#dateChips [data-rm]').forEach(b => b.addEventListener('click', () => {
+    draftDates = draftDates.filter(d => d !== b.dataset.rm);
+    renderDateChips();
+  }));
+}
+$('#addDate').addEventListener('click', () => {
+  const v = $('#f_newDate').value;
+  if (!v) return toast('Choose a date first.', true);
+  if (draftDates.includes(v)) return toast('That date is already on the list.', true);
+  draftDates.push(v);
+  $('#f_newDate').value = '';
+  renderDateChips();
+});
+
+function readForm(){
+  return {
+    id: editingId,
+    name: $('#f_name').value.trim(),
+    game: $('#f_game').value,
+    format: $('#f_format').value.trim(),
+    time: $('#f_time').value.trim(),
+    fee: $('#f_fee').value.trim(),
+    cap: $('#f_cap').value.trim(),
+    length: $('#f_length').value.trim(),
+    product: $('#f_product').value.trim(),
+    prize: $('#f_prize').value.trim(),
+    notes: $('#f_notes').value.trim(),
+    dates: draftDates.slice().sort()
+  };
+}
+function clearForm(){
+  editingId = null; draftDates = [];
+  ['f_name','f_format','f_time','f_fee','f_cap','f_length','f_product','f_prize','f_notes'].forEach(i => $('#'+i).value = '');
+  $('#f_game').selectedIndex = 0;
+  $('#formTitle').textContent = 'Post an event';
+  $('#saveEvent').textContent = 'Publish event';
+  $('#cancelEdit').classList.add('hidden');
+  renderDateChips();
+}
+$('#cancelEdit').addEventListener('click', clearForm);
+
+$('#saveEvent').addEventListener('click', async () => {
+  const ev = readForm();
+  if (!ev.name) return toast('Give the event a name.', true);
+  if (!ev.dates.length) return toast('Add at least one date for stores to choose from.', true);
+  try {
+    await api('saveEvent', { event: ev });
+    toast(editingId ? 'Event updated.' : 'Event published.');
+    clearForm();
+    renderAll();
+  } catch (err){ toast(err.message, true); }
+});
+
+function renderAdminList(){
+  if (!S.events.length){
+    $('#adminList').innerHTML = `<div class="empty"><h3>Nothing published yet</h3>
+      <p>Fill in the form above and it will appear here for stores to book.</p></div>`;
+    return;
+  }
+  $('#adminList').innerHTML = S.events.slice()
+    .sort((a,b) => a.dates.slice().sort()[0].localeCompare(b.dates.slice().sort()[0]))
+    .map(e => {
+      const claims = S.claims.filter(c => c.eventId === e.id).sort((a,b) => a.date.localeCompare(b.date));
+      return `<article class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>${esc(e.name)}</h2>
+            <div class="tags">
+              ${e.game ? `<span class="tag gold">${esc(e.game)}</span>` : ''}
+              <span class="tag">${e.dates.length} date${e.dates.length === 1 ? '' : 's'} offered</span>
+              <span class="tag ${claims.length ? 'gold' : ''}">${claims.length} store${claims.length === 1 ? '' : 's'} booked</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex:none">
+            <button class="btn ghost small" data-edit="${esc(e.id)}">Edit</button>
+            <button class="btn danger small" data-del="${esc(e.id)}">Delete</button>
+          </div>
+        </div>
+        ${claims.length ? `<dl class="facts">${claims.map(c =>
+            `<div><dt>${esc(longDate(c.date))}</dt><dd>${esc(storeName(c.storeId))}<br>
+             <span class="meta" style="letter-spacing:.06em">${esc(c.claimedBy)}</span></dd></div>`).join('')}</dl>`
+          : `<p class="meta" style="margin:var(--s2) 0 0">No stores have booked a date yet.</p>`}
+      </article>`;
+    }).join('');
+
+  $$('#adminList [data-edit]').forEach(b => b.addEventListener('click', () => {
+    const e = S.events.find(x => x.id === b.dataset.edit);
+    editingId = e.id;
+    draftDates = e.dates.slice();
+    $('#f_name').value = e.name || '';
+    $('#f_game').value = e.game || 'Pokémon';
+    ['format','time','fee','cap','length','product','prize','notes'].forEach(k => $('#f_' + k).value = e[k] || '');
+    $('#formTitle').textContent = 'Edit event';
+    $('#saveEvent').textContent = 'Save changes';
+    $('#cancelEdit').classList.remove('hidden');
+    renderDateChips();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }));
+
+  $$('#adminList [data-del]').forEach(b => b.addEventListener('click', async () => {
+    const e = S.events.find(x => x.id === b.dataset.del);
+    const n = S.claims.filter(c => c.eventId === e.id).length;
+    if (!confirm(`Delete "${e.name}"? ${n ? n + ' store booking(s) will be removed with it.' : ''}`)) return;
+    try { await api('deleteEvent', { eventId: e.id }); toast('Event deleted.'); renderAll(); }
+    catch (err){ toast(err.message, true); }
+  }));
+}
+
+/* --- stores --- */
+function storeRowHtml(s){
+  return `<div class="store-row" data-row>
+    <input value="${esc(s.name)}" data-k="name" placeholder="Store name">
+    <input value="${esc(s.region || '')}" data-k="region" placeholder="Region">
+    <input value="${esc(s.area || '')}" data-k="area" placeholder="Area manager">
+    <button class="btn danger small" data-rmstore>Remove</button>
+    <input type="hidden" value="${esc(s.id)}" data-k="id">
+  </div>`;
+}
+function renderStoreRows(){
+  $('#storeRows').innerHTML = S.stores.map(storeRowHtml).join('');
+  bindStoreRows();
+}
+function bindStoreRows(){
+  $$('#storeRows [data-rmstore]').forEach(b => b.addEventListener('click', () => b.closest('[data-row]').remove()));
+}
+$('#addStore').addEventListener('click', () => {
+  $('#storeRows').insertAdjacentHTML('beforeend', storeRowHtml({ id: '', name: '', region: '', area: '' }));
+  bindStoreRows();
+});
+$('#saveStores').addEventListener('click', async () => {
+  const rows = $$('#storeRows [data-row]').map(r => {
+    const get = k => r.querySelector(`[data-k="${k}"]`).value.trim();
+    const name = get('name');
+    return { id: get('id') || slug(name), name, region: get('region'), area: get('area') };
+  }).filter(s => s.name);
+  if (!rows.length) return toast('Keep at least one store on the list.', true);
+  try { await api('saveStores', { stores: rows }); toast('Store list saved.'); renderAll(); }
+  catch (err){ toast(err.message, true); }
+});
+
+/* ---------- boot ---------- */
+renderDateChips();
+if (PASS) signIn(PASS); else $('#pw').focus();
+</script>
+</body>
+</html>
